@@ -53,5 +53,18 @@ namespace ApiPrueba.Controllers
             return NoContent();
         }
 
+
+        [HttpPut("{id}")]
+        public IActionResult Update(int id, [FromBody] Producto productoEditado)
+        {
+            var productoExistente = _db.FirstOrDefault(p => p.Id == id);
+            if (productoExistente == null) return NotFound();
+
+            productoExistente.Nombre = productoEditado.Nombre;
+            productoExistente.Precio = productoEditado.Precio;
+            productoExistente.Categoria = productoEditado.Categoria;
+
+            return Ok(productoExistente);
+        }
     }
 }
